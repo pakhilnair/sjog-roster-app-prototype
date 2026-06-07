@@ -14,12 +14,12 @@ export function Navigation() {
   const pathname = usePathname();
   const [showHeader, setShowHeader] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
 
   useEffect(() => {
     // Read theme from localStorage or system preference
     const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
-    const initialTheme = savedTheme || "dark";
+    const initialTheme = savedTheme || "light";
     setTheme(initialTheme);
     if (initialTheme === "light") {
       document.documentElement.classList.add("light");
@@ -67,7 +67,13 @@ export function Navigation() {
   }, [lastScrollY]);
 
   return (
-    <header className="sticky top-0 z-50 w-full px-2 pt-2 pb-1 md:px-8 md:pt-4 md:pb-2">
+    <header 
+      className={`
+        sticky top-0 z-50 w-full transition-all duration-300
+        ${showHeader ? "px-2 pt-2 pb-1" : "px-0 pt-0 pb-0"}
+        md:px-8 md:pt-4 md:pb-2
+      `}
+    >
       {/* Desktop Header */}
       <div className="hidden md:block max-w-[1440px] mx-auto rounded-2xl glass border border-border/80 bg-surface/80 shadow-2xl backdrop-blur-xl">
         <div className="flex items-center justify-between h-16 px-6">
@@ -121,34 +127,39 @@ export function Navigation() {
           </nav>
 
           {/* Date indicator & Theme toggle */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-surface-elevated/40 border border-border-subtle text-xs font-semibold font-display tracking-wide text-foreground-muted">
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-success border border-success/30 animate-pulse" />
-              <span>Active Range: May 4–22, 2026</span>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 text-xs font-semibold font-display tracking-wide text-foreground-muted">
+              <span className="inline-block w-2 h-2 rounded-full bg-success border border-success/30 animate-pulse" />
+              <span>Active: May 4–22, 2026</span>
             </div>
             <button
               onClick={toggleTheme}
-              className="px-3.5 h-10 rounded-xl bg-surface-elevated/40 border border-border-subtle hover:border-primary/50 hover:bg-surface-hover/30 flex items-center justify-center gap-2 text-xs font-bold font-display uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-inner shrink-0"
+              className="px-3.5 h-10 rounded-xl bg-surface-elevated/60 border border-border hover:border-primary/50 hover:bg-surface-hover/50 flex items-center justify-center gap-2 text-xs font-bold font-display uppercase tracking-wider transition-all duration-300 cursor-pointer active:scale-95 shrink-0 shadow-sm"
               title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
               <span className="text-sm shrink-0">{theme === "dark" ? "🌙" : "☀️"}</span>
-              <span className="text-[10px] text-foreground-muted font-semibold">{theme === "dark" ? "Dark" : "Light"}</span>
+              <span className="text-[10px] text-foreground font-semibold">{theme === "dark" ? "Dark" : "Light"}</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Header (Two Layers with Scroll Reveal) */}
-      <div className="block md:hidden max-w-md mx-auto rounded-xl glass border border-border/70 bg-surface/85 shadow-lg backdrop-blur-lg overflow-hidden transition-all duration-300">
+      <div 
+        className={`
+          block md:hidden max-w-md mx-auto glass border-x border-b border-border/70 bg-surface/85 shadow-lg backdrop-blur-lg overflow-hidden transition-all duration-300
+          ${showHeader ? "rounded-xl border-t mt-0" : "rounded-none border-t-0 mt-0"}
+        `}
+      >
         <div className="flex flex-col">
           {/* Layer 1: Logo & Title (Revealed on Scroll Up / Top) */}
           <div
             className={`
-              flex items-center justify-between px-3.5 h-9 transition-all duration-300 overflow-hidden
+              flex items-center justify-between px-3.5 transition-all duration-300 overflow-hidden
               ${
                 showHeader
-                  ? "opacity-100 h-9 mt-1 border-b border-border-subtle/30 pb-1"
-                  : "opacity-0 h-0 mt-0 pointer-events-none"
+                  ? "opacity-100 h-9 mt-1.5 border-b border-border-subtle/30 pb-1.5"
+                  : "opacity-0 h-0 mt-0 pb-0 border-b-0 pointer-events-none"
               }
             `}
           >
@@ -163,18 +174,18 @@ export function Navigation() {
               </span>
             </Link>
             
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-surface-elevated/45 border border-border-subtle text-[8px] font-bold font-display text-foreground-muted">
-                <span className="inline-block w-1 h-1 rounded-full bg-success animate-pulse" />
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5 text-[9px] font-bold font-display text-foreground-muted">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
                 <span>May 4–22</span>
               </div>
               <button
                 onClick={toggleTheme}
-                className="px-2 h-6 rounded-md bg-surface-elevated/45 border border-border-subtle hover:border-primary/50 flex items-center justify-center gap-1.5 text-[9px] font-black uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0"
+                className="px-2.5 h-6 rounded-md bg-surface-elevated/65 border border-border hover:border-primary/50 flex items-center justify-center gap-1.5 text-[9px] font-black uppercase tracking-wider transition-all duration-300 cursor-pointer active:scale-95 shrink-0 shadow-sm"
                 title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
               >
                 <span className="text-[10px] shrink-0">{theme === "dark" ? "🌙" : "☀️"}</span>
-                <span className="text-[8px] text-foreground-muted font-bold">{theme === "dark" ? "Dark" : "Light"}</span>
+                <span className="text-[8px] text-foreground font-bold">{theme === "dark" ? "Dark" : "Light"}</span>
               </button>
             </div>
           </div>

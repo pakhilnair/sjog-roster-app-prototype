@@ -35,10 +35,10 @@ export default function RootLayout({
               (function() {
                 try {
                   var savedTheme = localStorage.getItem('theme');
-                  if (savedTheme === 'light') {
-                    document.documentElement.classList.add('light');
-                  } else {
+                  if (savedTheme === 'dark') {
                     document.documentElement.classList.remove('light');
+                  } else {
+                    document.documentElement.classList.add('light');
                   }
                 } catch (e) {}
               })();
