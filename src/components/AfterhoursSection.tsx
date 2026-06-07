@@ -123,16 +123,16 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
             <table className="w-full border-collapse min-w-[750px] md:min-w-[850px]">
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-3.5 text-left text-[10px] md:text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border-subtle w-[110px] md:w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+                  <th className="sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-3.5 text-left text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-r-2 border-border w-[110px] md:w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
                     Role
                   </th>
-                  <th className="px-1.5 md:px-3 py-3 md:py-3.5 text-center text-[10px] md:text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border-subtle w-[60px] md:w-[90px] font-display">
+                  <th className="px-1.5 md:px-3 py-3 md:py-3.5 text-center text-sm md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border-subtle w-[60px] md:w-[90px] font-display">
                     Hours
                   </th>
                   {dates.map((date) => (
                     <th
                       key={date}
-                      className={`px-2 md:px-4 py-3 md:py-3.5 text-center border-b border-border-subtle min-w-[95px] md:min-w-[140px] font-display text-[10px] md:text-xs font-bold text-foreground-muted/80
+                      className={`px-2 md:px-4 py-3 md:py-3.5 text-center border-b border-border-subtle min-w-[95px] md:min-w-[140px] font-display text-[11px] md:text-xs font-bold text-foreground-muted/80
                         ${isWeekend(date) ? "bg-surface-elevated/20" : ""}`}
                     >
                       <Link
@@ -160,11 +160,11 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
                       key={row.label}
                       className="hover:bg-surface-hover/20 transition-colors border-b border-border-subtle last:border-0"
                     >
-                      <td className="sticky left-0 z-10 bg-surface/90 group-hover/row:bg-surface-elevated/50 transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-[10px] md:text-xs font-semibold text-foreground font-display whitespace-normal break-words w-[110px] md:w-[220px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+                      <td className="sticky left-0 z-10 bg-surface group-hover/row:bg-surface-hover transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold text-foreground font-display whitespace-normal break-words w-[110px] md:w-[220px] border-r-2 border-border shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
                         <span className="mr-1.5 md:mr-2.5 text-sm md:text-base">{row.icon}</span>
                         {row.label}
                       </td>
-                      <td className="px-1.5 md:px-3 py-2.5 md:py-3.5 text-center text-[9px] md:text-[10px] font-bold tabular-nums text-foreground-muted border-b border-border-subtle whitespace-normal w-[60px] md:w-[90px] bg-surface/20">
+                      <td className="px-1.5 md:px-3 py-2.5 md:py-3.5 text-center text-[11px] md:text-xs font-bold tabular-nums text-foreground-muted border-b border-border-subtle whitespace-normal w-[60px] md:w-[90px] bg-surface/20">
                         {row.shiftTime}
                       </td>
                       {dates.map((date) => {
@@ -194,7 +194,7 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
                               ${isTbc ? "bg-tbc-bg/40 border-y border-tbc-border/20" : ""}`}
                           >
                             <span
-                              className={`text-[10px] md:text-xs font-bold font-display tracking-wide
+                              className={`text-xs md:text-sm font-bold font-display tracking-wide
                                 ${isTbc ? "text-tbc italic" : "text-foreground"}`}
                             >
                               {isTbc ? "TBC" : result.doctor}

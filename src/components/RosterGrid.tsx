@@ -72,10 +72,10 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
         <table className="w-full border-collapse min-w-[750px] md:min-w-[850px]">
           <thead>
             <tr>
-              <th className="sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-4 text-left text-[10px] md:text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border/80 w-[110px] md:w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+              <th className="sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-r-2 border-border w-[110px] md:w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
                 Dept<span className="hidden md:inline">artment</span>
               </th>
-              <th className="bg-surface/90 px-1.5 md:px-3 py-3 md:py-4 text-center text-[10px] md:text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border/80 w-[60px] md:w-[90px] font-display">
+              <th className="bg-surface px-1.5 md:px-3 py-3 md:py-4 text-center text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border/80 w-[60px] md:w-[90px] font-display">
                 Hours
               </th>
               {dates.map((date) => {
@@ -94,10 +94,10 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
                       href={`/day/${date}`}
                       className="group flex flex-col items-center hover:scale-105 transition-transform duration-200 cursor-pointer"
                     >
-                      <span className={`text-[9px] md:text-[10px] font-extrabold uppercase tracking-widest font-display ${weekend ? "text-foreground-muted/50" : "text-foreground-muted"}`}>
+                      <span className={`text-[10px] md:text-[11px] font-extrabold uppercase tracking-widest font-display ${weekend ? "text-foreground-muted/50" : "text-foreground-muted"}`}>
                         {getDayShort(date)}
                       </span>
-                      <span className={`text-base md:text-xl font-extrabold tracking-tight mt-0.5 font-display ${weekend ? "text-foreground-muted/60" : "text-foreground"}`}>
+                      <span className={`text-lg md:text-2xl font-extrabold tracking-tight mt-0.5 font-display ${weekend ? "text-foreground-muted/60" : "text-foreground"}`}>
                         {getDayNumber(date)}
                       </span>
                     </Link>
@@ -117,7 +117,7 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
                   >
                     <div className="flex items-center gap-2">
                       <span className={`w-1.5 h-1.5 md:w-2 md:h-2 rounded-full ${categoryColors[group.category].dot} shadow-[0_0_8px_currentColor]`} />
-                      <span className={`text-[10px] md:text-xs font-extrabold uppercase tracking-wider font-display ${categoryColors[group.category].text}`}>
+                      <span className={`text-[11px] md:text-xs font-extrabold uppercase tracking-wider font-display ${categoryColors[group.category].text}`}>
                         {group.label}
                       </span>
                     </div>
@@ -131,11 +131,11 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
                     className="group/row hover:bg-surface-hover/20 transition-colors duration-150 border-b border-border-subtle last:border-0"
                   >
                     {/* Fixed Left Department Name column */}
-                    <td className="sticky left-0 z-10 bg-surface/90 group-hover/row:bg-surface-elevated/50 transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-[10px] md:text-xs font-semibold text-foreground font-display whitespace-normal break-words w-[110px] md:w-[220px] shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]" title={dept}>
+                    <td className="sticky left-0 z-10 bg-surface group-hover/row:bg-surface-hover transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold text-foreground font-display whitespace-normal break-words w-[110px] md:w-[220px] border-r-2 border-border shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]" title={dept}>
                       {dept}
                     </td>
                     {/* Hours column */}
-                    <td className="px-1.5 md:px-3 py-2.5 md:py-3.5 text-center text-[9px] md:text-[10px] font-bold tabular-nums text-foreground-muted/80 whitespace-normal w-[60px] md:w-[90px] bg-surface/20">
+                    <td className="px-1.5 md:px-3 py-2.5 md:py-3.5 text-center text-[10px] md:text-xs font-bold tabular-nums text-foreground-muted/80 whitespace-normal w-[60px] md:w-[90px] bg-surface/20">
                       {weekData[0]?.master.daytimeShifts.find(
                         (s) => s.department === dept
                       )?.shiftTime || "—"}
@@ -179,12 +179,12 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
                         >
                           <div className="flex flex-col items-center justify-center min-h-[42px] gap-0.5">
                             {hasChange && (
-                              <span className="text-[9px] md:text-[10px] font-medium text-foreground-muted/40 line-through">
+                              <span className="text-[10px] md:text-[11px] font-medium text-foreground-muted/40 line-through">
                                 {masterShift.doctor}
                               </span>
                             )}
                             <span
-                              className={`text-[10px] md:text-xs font-bold font-display leading-tight tracking-wide ${
+                              className={`text-xs md:text-sm font-bold font-display leading-tight tracking-wide ${
                                 isTbc && !dailyOverride
                                   ? "text-tbc italic"
                                   : hasChange
