@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
 import { useState, useEffect } from "react";
 
 const navItems = [
@@ -74,9 +73,11 @@ export function Navigation() {
         <div className="flex items-center justify-between h-16 px-6">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary/30 to-primary-hover/10 border border-primary/40 flex items-center justify-center text-primary font-bold text-base group-hover:glow-primary transition-all duration-300">
-              SJ
-            </div>
+            <img
+              src="/sjog-logo.png"
+              alt="SJOG Logo"
+              className="w-10 h-10 rounded-xl border border-border/40 shadow-md group-hover:scale-105 transition-transform duration-300 object-cover"
+            />
             <div>
               <h1 className="text-sm font-bold text-foreground leading-none font-display tracking-tight group-hover:text-primary transition-colors">
                 SJOG Roster
@@ -127,10 +128,11 @@ export function Navigation() {
             </div>
             <button
               onClick={toggleTheme}
-              className="w-10 h-10 rounded-xl bg-surface-elevated/40 border border-border-subtle hover:border-primary/50 hover:bg-surface-hover/30 flex items-center justify-center text-base transition-all duration-300 cursor-pointer shadow-inner shrink-0"
+              className="px-3.5 h-10 rounded-xl bg-surface-elevated/40 border border-border-subtle hover:border-primary/50 hover:bg-surface-hover/30 flex items-center justify-center gap-2 text-xs font-bold font-display uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-inner shrink-0"
               title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
             >
-              {theme === "dark" ? "☀️" : "🌙"}
+              <span className="text-sm shrink-0">{theme === "dark" ? "🌙" : "☀️"}</span>
+              <span className="text-[10px] text-foreground-muted font-semibold">{theme === "dark" ? "Dark" : "Light"}</span>
             </button>
           </div>
         </div>
@@ -151,9 +153,11 @@ export function Navigation() {
             `}
           >
             <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-primary/30 to-primary-hover/10 border border-primary/45 flex items-center justify-center text-primary font-bold text-[10px]">
-                SJ
-              </div>
+              <img
+                src="/sjog-logo.png"
+                alt="SJOG Logo"
+                className="w-6 h-6 rounded-lg border border-border/40 object-cover"
+              />
               <span className="text-[11px] font-bold text-foreground font-display tracking-tight">
                 SJOG Roster
               </span>
@@ -166,10 +170,11 @@ export function Navigation() {
               </div>
               <button
                 onClick={toggleTheme}
-                className="w-6 h-6 rounded-md bg-surface-elevated/45 border border-border-subtle hover:border-primary/50 flex items-center justify-center text-[10px] transition-all duration-300 cursor-pointer shrink-0"
+                className="px-2 h-6 rounded-md bg-surface-elevated/45 border border-border-subtle hover:border-primary/50 flex items-center justify-center gap-1.5 text-[9px] font-black uppercase tracking-wider transition-all duration-300 cursor-pointer shrink-0"
                 title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
               >
-                {theme === "dark" ? "☀️" : "🌙"}
+                <span className="text-[10px] shrink-0">{theme === "dark" ? "🌙" : "☀️"}</span>
+                <span className="text-[8px] text-foreground-muted font-bold">{theme === "dark" ? "Dark" : "Light"}</span>
               </button>
             </div>
           </div>
