@@ -123,7 +123,7 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
             <table className="w-full border-collapse min-w-[750px] md:min-w-[850px]">
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-3.5 text-left text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-r-2 border-border w-[110px] md:w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+                  <th className="relative sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-3.5 text-left text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-r border-border w-[90px] md:w-[220px] font-display after:absolute after:top-0 after:right-[-8px] after:bottom-0 after:w-2 after:bg-gradient-to-r after:from-black/[0.03] dark:after:from-black/15 after:to-transparent after:pointer-events-none">
                     Role
                   </th>
                   <th className="px-1.5 md:px-3 py-3 md:py-3.5 text-center text-sm md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border-subtle w-[60px] md:w-[90px] font-display">
@@ -160,7 +160,7 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
                       key={row.label}
                       className="hover:bg-surface-hover/20 transition-colors border-b border-border-subtle last:border-0"
                     >
-                      <td className="sticky left-0 z-10 bg-surface group-hover/row:bg-surface-hover transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold text-foreground font-display whitespace-normal break-words w-[110px] md:w-[220px] border-r-2 border-border shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+                      <td className="relative sticky left-0 z-10 bg-surface group-hover/row:bg-surface-hover transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold text-foreground font-display whitespace-normal break-words w-[90px] md:w-[220px] border-r border-border after:absolute after:top-0 after:right-[-8px] after:bottom-0 after:w-2 after:bg-gradient-to-r after:from-black/[0.03] dark:after:from-black/15 after:to-transparent after:pointer-events-none">
                         <span className="mr-1.5 md:mr-2.5 text-sm md:text-base">{row.icon}</span>
                         {row.label}
                       </td>

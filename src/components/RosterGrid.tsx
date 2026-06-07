@@ -72,7 +72,7 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
         <table className="w-full border-collapse min-w-[750px] md:min-w-[850px]">
           <thead>
             <tr>
-              <th className="sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-r-2 border-border w-[110px] md:w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+              <th className="relative sticky left-0 z-20 bg-surface px-2.5 md:px-6 py-3 md:py-4 text-left text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-r border-border w-[90px] md:w-[220px] font-display after:absolute after:top-0 after:right-[-8px] after:bottom-0 after:w-2 after:bg-gradient-to-r after:from-black/[0.03] dark:after:from-black/15 after:to-transparent after:pointer-events-none">
                 Dept<span className="hidden md:inline">artment</span>
               </th>
               <th className="bg-surface px-1.5 md:px-3 py-3 md:py-4 text-center text-xs md:text-sm font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border/80 w-[60px] md:w-[90px] font-display">
@@ -115,7 +115,7 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
                     colSpan={dates.length + 2}
                     className="px-3.5 md:px-6 py-2.5 md:py-3 border-b border-border-subtle bg-surface-elevated/20"
                   >
-                    <div className="flex items-center gap-2">
+                    <div className="sticky left-0 flex items-center gap-2 w-max">
                       <span className={`w-1.5 h-1.5 md:w-2 md:h-2 rounded-full ${categoryColors[group.category].dot} shadow-[0_0_8px_currentColor]`} />
                       <span className={`text-[11px] md:text-xs font-extrabold uppercase tracking-wider font-display ${categoryColors[group.category].text}`}>
                         {group.label}
@@ -131,7 +131,7 @@ export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProp
                     className="group/row hover:bg-surface-hover/20 transition-colors duration-150 border-b border-border-subtle last:border-0"
                   >
                     {/* Fixed Left Department Name column */}
-                    <td className="sticky left-0 z-10 bg-surface group-hover/row:bg-surface-hover transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold text-foreground font-display whitespace-normal break-words w-[110px] md:w-[220px] border-r-2 border-border shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]" title={dept}>
+                    <td className="relative sticky left-0 z-10 bg-surface group-hover/row:bg-surface-hover transition-colors px-2.5 md:px-6 py-2.5 md:py-3.5 text-xs md:text-sm font-semibold text-foreground font-display whitespace-normal break-words w-[90px] md:w-[220px] border-r border-border after:absolute after:top-0 after:right-[-8px] after:bottom-0 after:w-2 after:bg-gradient-to-r after:from-black/[0.03] dark:after:from-black/15 after:to-transparent after:pointer-events-none" title={dept}>
                       {dept}
                     </td>
                     {/* Hours column */}
