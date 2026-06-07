@@ -492,20 +492,20 @@ function DashboardCard({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-border/80 bg-surface/50 p-5 shadow-md flex items-start justify-between gap-4 group hover:scale-[1.01] transition-transform duration-200 ${colorStyle}`}
+      className={`rounded-2xl border border-border/80 bg-surface/50 p-3 md:p-5 shadow-md flex items-start justify-between gap-2 md:gap-4 group hover:scale-[1.01] transition-transform duration-200 ${colorStyle}`}
     >
-      <div className="space-y-1">
-        <p className="text-[10px] text-foreground-muted font-extrabold uppercase tracking-widest font-display">
+      <div className="space-y-1 min-w-0 flex-1">
+        <p className="text-[9px] md:text-[10px] text-foreground-muted font-extrabold uppercase tracking-widest font-display truncate">
           {label}
         </p>
-        <p className="text-2xl font-black text-foreground tracking-tight font-display tabular-nums">
+        <p className="text-xl md:text-2xl font-black text-foreground tracking-tight font-display tabular-nums truncate">
           {value}
         </p>
-        <p className="text-[10px] text-foreground-muted/70 leading-none">
+        <p className="text-[9px] md:text-[10px] text-foreground-muted/70 leading-normal line-clamp-2">
           {description}
         </p>
       </div>
-      <div className="w-10 h-10 rounded-xl bg-background/50 border border-border-subtle flex items-center justify-center text-xl shrink-0 group-hover:scale-105 transition-transform duration-200 shadow-inner">
+      <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-background/50 border border-border-subtle flex items-center justify-center text-lg md:text-xl shrink-0 group-hover:scale-105 transition-transform duration-200 shadow-inner">
         {icon}
       </div>
     </div>

@@ -82,21 +82,21 @@ export default function DailyDetailPage({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 animate-fade-in">
       {/* Navigation & Header */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl glass border border-border/60 bg-surface/30">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between w-full sm:w-auto gap-3">
           {prev ? (
             <Link
               href={`/day/${prev}`}
-              className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface border border-border text-foreground-muted hover:text-foreground hover:bg-surface-hover hover:border-primary/50 transition-all cursor-pointer"
+              className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface border border-border text-foreground-muted hover:text-foreground hover:bg-surface-hover hover:border-primary/50 transition-all cursor-pointer shrink-0"
               title="Previous Day"
             >
               ←
             </Link>
           ) : (
-            <div className="w-10 h-10" />
+            <div className="w-10 h-10 shrink-0" />
           )}
 
-          <div className="text-center sm:text-left">
-            <h1 className="text-xl sm:text-2xl font-black text-foreground font-display tracking-tight">
+          <div className="text-center sm:text-left flex-1 min-w-0">
+            <h1 className="text-xl sm:text-2xl font-black text-foreground font-display tracking-tight truncate">
               {formatDateLong(date)}
             </h1>
             {weekend ? (
@@ -117,19 +117,19 @@ export default function DailyDetailPage({
           {next ? (
             <Link
               href={`/day/${next}`}
-              className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface border border-border text-foreground-muted hover:text-foreground hover:bg-surface-hover hover:border-primary/50 transition-all cursor-pointer"
+              className="flex items-center justify-center w-10 h-10 rounded-xl bg-surface border border-border text-foreground-muted hover:text-foreground hover:bg-surface-hover hover:border-primary/50 transition-all cursor-pointer shrink-0"
               title="Next Day"
             >
               →
             </Link>
           ) : (
-            <div className="w-10 h-10" />
+            <div className="w-10 h-10 shrink-0" />
           )}
         </div>
 
         <Link
           href="/"
-          className="text-xs font-bold uppercase tracking-wider text-foreground-muted hover:text-foreground px-4 py-2.5 rounded-xl border border-border bg-surface hover:bg-surface-elevated transition-all cursor-pointer font-display"
+          className="w-full sm:w-auto text-center text-xs font-bold uppercase tracking-wider text-foreground-muted hover:text-foreground px-4 py-2.5 rounded-xl border border-border bg-surface hover:bg-surface-elevated transition-all cursor-pointer font-display"
         >
           ← Weekly Grid
         </Link>
