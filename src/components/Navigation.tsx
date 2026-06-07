@@ -15,6 +15,34 @@ export function Navigation() {
   const pathname = usePathname();
   const [showHeader, setShowHeader] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    // Read theme from localStorage or system preference
+    const savedTheme = localStorage.getItem("theme") as "dark" | "light" | null;
+    const initialTheme = savedTheme || "dark";
+    setTheme(initialTheme);
+    if (initialTheme === "light") {
+      document.documentElement.classList.add("light");
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.classList.remove("light");
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    localStorage.setItem("theme", nextTheme);
+    if (nextTheme === "light") {
+      document.documentElement.classList.add("light");
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.classList.remove("light");
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -91,10 +119,19 @@ export function Navigation() {
             })}
           </nav>
 
-          {/* Date indicator */}
-          <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-surface-elevated/40 border border-border-subtle text-xs font-semibold font-display tracking-wide text-foreground-muted">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-success border border-success/30 animate-pulse" />
-            <span>Active Range: May 4–22, 2026</span>
+          {/* Date indicator & Theme toggle */}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-surface-elevated/40 border border-border-subtle text-xs font-semibold font-display tracking-wide text-foreground-muted">
+              <span className="inline-block w-2.5 h-2.5 rounded-full bg-success border border-success/30 animate-pulse" />
+              <span>Active Range: May 4–22, 2026</span>
+            </div>
+            <button
+              onClick={toggleTheme}
+              className="w-10 h-10 rounded-xl bg-surface-elevated/40 border border-border-subtle hover:border-primary/50 hover:bg-surface-hover/30 flex items-center justify-center text-base transition-all duration-300 cursor-pointer shadow-inner shrink-0"
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
           </div>
         </div>
       </div>
@@ -121,9 +158,19 @@ export function Navigation() {
                 SJOG Roster
               </span>
             </Link>
-            <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-surface-elevated/45 border border-border-subtle text-[8px] font-bold font-display text-foreground-muted">
-              <span className="inline-block w-1 h-1 rounded-full bg-success animate-pulse" />
-              <span>May 4–22</span>
+            
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-surface-elevated/45 border border-border-subtle text-[8px] font-bold font-display text-foreground-muted">
+                <span className="inline-block w-1 h-1 rounded-full bg-success animate-pulse" />
+                <span>May 4–22</span>
+              </div>
+              <button
+                onClick={toggleTheme}
+                className="w-6 h-6 rounded-md bg-surface-elevated/45 border border-border-subtle hover:border-primary/50 flex items-center justify-center text-[10px] transition-all duration-300 cursor-pointer shrink-0"
+                title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              >
+                {theme === "dark" ? "☀️" : "🌙"}
+              </button>
             </div>
           </div>
 

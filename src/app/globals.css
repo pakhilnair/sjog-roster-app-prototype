@@ -1,60 +1,60 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Slate Obsidian Theme */
-  --color-background: #08090d;
-  --color-surface: #0f1118;
-  --color-surface-elevated: #161922;
-  --color-surface-hover: #1e222e;
-  --color-border: #1f2430;
-  --color-border-subtle: #141720;
-  --color-foreground: #f8fafc;
-  --color-foreground-muted: #94a3b8;
-  --color-foreground-dim: #475569;
+  /* Slate Obsidian Theme mapped to CSS custom properties */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-dim: var(--foreground-dim);
 
   /* Primary Blue/Teal Accent */
-  --color-primary: #0ea5e9;
-  --color-primary-hover: #38bdf8;
-  --color-primary-dim: #0284c7;
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-dim: var(--primary-dim);
 
-  /* Department Colors - Refined Slate Glow Palette */
-  --color-medicine: #38bdf8; /* Sky Blue */
-  --color-medicine-bg: rgba(56, 189, 248, 0.08);
-  --color-medicine-border: rgba(56, 189, 248, 0.25);
+  /* Department Colors */
+  --color-medicine: var(--medicine);
+  --color-medicine-bg: var(--medicine-bg);
+  --color-medicine-border: var(--medicine-border);
 
-  --color-surgery: #34d399; /* Mint Emerald */
-  --color-surgery-bg: rgba(52, 211, 153, 0.08);
-  --color-surgery-border: rgba(52, 211, 153, 0.25);
+  --color-surgery: var(--surgery);
+  --color-surgery-bg: var(--surgery-bg);
+  --color-surgery-border: var(--surgery-border);
 
-  --color-haematology: #818cf8; /* Soft Indigo */
-  --color-haematology-bg: rgba(129, 140, 248, 0.08);
-  --color-haematology-border: rgba(129, 140, 248, 0.25);
+  --color-haematology: var(--haematology);
+  --color-haematology-bg: var(--haematology-bg);
+  --color-haematology-border: var(--haematology-border);
 
-  --color-respiratory: #fbbf24; /* Warm Amber */
-  --color-respiratory-bg: rgba(251, 191, 36, 0.08);
-  --color-respiratory-border: rgba(251, 191, 36, 0.25);
+  --color-respiratory: var(--respiratory);
+  --color-respiratory-bg: var(--respiratory-bg);
+  --color-respiratory-border: var(--respiratory-border);
 
-  --color-palliative: #f472b6; /* Soft Rose */
-  --color-palliative-bg: rgba(244, 114, 182, 0.08);
-  --color-palliative-border: rgba(244, 114, 182, 0.25);
+  --color-palliative: var(--palliative);
+  --color-palliative-bg: var(--palliative-bg);
+  --color-palliative-border: var(--palliative-border);
 
-  --color-special: #22d3ee; /* Aqua Cyan */
-  --color-special-bg: rgba(34, 211, 238, 0.08);
-  --color-special-border: rgba(34, 211, 238, 0.25);
+  --color-special: var(--special);
+  --color-special-bg: var(--special-bg);
+  --color-special-border: var(--special-border);
 
-  --color-changed: #fbbf24; /* Amber Yellow */
-  --color-changed-bg: rgba(251, 191, 36, 0.08);
-  --color-changed-border: rgba(251, 191, 36, 0.3);
+  --color-changed: var(--changed);
+  --color-changed-bg: var(--changed-bg);
+  --color-changed-border: var(--changed-border);
 
-  --color-tbc: #f97316; /* Tangerine */
-  --color-tbc-bg: rgba(249, 115, 22, 0.08);
-  --color-tbc-border: rgba(249, 115, 22, 0.3);
+  --color-tbc: var(--tbc);
+  --color-tbc-bg: var(--tbc-bg);
+  --color-tbc-border: var(--tbc-border);
 
-  --color-danger: #f87171; /* Soft Coral Red */
-  --color-danger-bg: rgba(248, 113, 113, 0.08);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
 
-  --color-success: #4ade80; /* Soft Green */
-  --color-success-bg: rgba(74, 222, 128, 0.08);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
 
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-outfit), system-ui, -apple-system, sans-serif;
@@ -65,16 +65,136 @@
   --radius-xl: 1rem;
 }
 
+:root {
+  /* Dark mode variables (default) */
+  --background: #08090d;
+  --surface: #0f1118;
+  --surface-elevated: #161922;
+  --surface-hover: #1e222e;
+  --border: #1f2430;
+  --border-subtle: #141720;
+  --foreground: #f8fafc;
+  --foreground-muted: #94a3b8;
+  --foreground-dim: #475569;
+
+  --primary: #0ea5e9;
+  --primary-hover: #38bdf8;
+  --primary-dim: #0284c7;
+
+  --medicine: #38bdf8;
+  --medicine-bg: rgba(56, 189, 248, 0.08);
+  --medicine-border: rgba(56, 189, 248, 0.25);
+
+  --surgery: #34d399;
+  --surgery-bg: rgba(52, 211, 153, 0.08);
+  --surgery-border: rgba(52, 211, 153, 0.25);
+
+  --haematology: #818cf8;
+  --haematology-bg: rgba(129, 140, 248, 0.08);
+  --haematology-border: rgba(129, 140, 248, 0.25);
+
+  --respiratory: #fbbf24;
+  --respiratory-bg: rgba(251, 191, 36, 0.08);
+  --respiratory-border: rgba(251, 191, 36, 0.25);
+
+  --palliative: #f472b6;
+  --palliative-bg: rgba(244, 114, 182, 0.08);
+  --palliative-border: rgba(244, 114, 182, 0.25);
+
+  --special: #22d3ee;
+  --special-bg: rgba(34, 211, 238, 0.08);
+  --special-border: rgba(34, 211, 238, 0.25);
+
+  --changed: #fbbf24;
+  --changed-bg: rgba(251, 191, 36, 0.08);
+  --changed-border: rgba(251, 191, 36, 0.3);
+
+  --tbc: #f97316;
+  --tbc-bg: rgba(249, 115, 22, 0.08);
+  --tbc-border: rgba(249, 115, 22, 0.3);
+
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.08);
+
+  --success: #4ade80;
+  --success-bg: rgba(74, 222, 128, 0.08);
+
+  --body-glow: rgba(14, 165, 233, 0.12);
+  --glass-bg: rgba(15, 17, 24, 0.7);
+  --glass-lighter-bg: rgba(22, 25, 34, 0.6);
+  --color-scheme: dark;
+}
+
+html.light {
+  /* Light mode overrides */
+  --background: #f1f5f9;
+  --surface: #ffffff;
+  --surface-elevated: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border: #cbd5e1;
+  --border-subtle: #e2e8f0;
+  --foreground: #0f172a;
+  --foreground-muted: #475569;
+  --foreground-dim: #94a3b8;
+
+  --primary: #0284c7;
+  --primary-hover: #0ea5e9;
+  --primary-dim: #0369a1;
+
+  --medicine: #0284c7;
+  --medicine-bg: rgba(2, 132, 199, 0.08);
+  --medicine-border: rgba(2, 132, 199, 0.25);
+
+  --surgery: #059669;
+  --surgery-bg: rgba(5, 150, 105, 0.08);
+  --surgery-border: rgba(5, 150, 105, 0.25);
+
+  --haematology: #4f46e5;
+  --haematology-bg: rgba(79, 70, 229, 0.08);
+  --haematology-border: rgba(79, 70, 229, 0.25);
+
+  --respiratory: #d97706;
+  --respiratory-bg: rgba(217, 119, 6, 0.08);
+  --respiratory-border: rgba(217, 119, 6, 0.25);
+
+  --palliative: #db2777;
+  --palliative-bg: rgba(219, 39, 119, 0.08);
+  --palliative-border: rgba(219, 39, 119, 0.25);
+
+  --special: #0891b2;
+  --special-bg: rgba(8, 145, 178, 0.08);
+  --special-border: rgba(8, 145, 178, 0.25);
+
+  --changed: #b45309;
+  --changed-bg: rgba(180, 83, 9, 0.08);
+  --changed-border: rgba(180, 83, 9, 0.3);
+
+  --tbc: #ea580c;
+  --tbc-bg: rgba(234, 88, 12, 0.08);
+  --tbc-border: rgba(234, 88, 12, 0.3);
+
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.08);
+
+  --success: #16a34a;
+  --success-bg: rgba(22, 163, 74, 0.08);
+
+  --body-glow: rgba(2, 132, 199, 0.06);
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-lighter-bg: rgba(248, 250, 252, 0.65);
+  --color-scheme: light;
+}
+
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: var(--color-scheme);
   }
 
   body {
     background: var(--color-background);
     background-image: radial-gradient(
       ellipse 80% 50% at 50% -20%,
-      rgba(14, 165, 233, 0.12),
+      var(--body-glow),
       transparent 70%
     );
     color: var(--color-foreground);
@@ -96,14 +216,14 @@
 
 @layer utilities {
   .glass {
-    background: rgba(15, 17, 24, 0.7);
+    background: var(--glass-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--color-border);
   }
 
   .glass-lighter {
-    background: rgba(22, 25, 34, 0.6);
+    background: var(--glass-lighter-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--color-border-subtle);
@@ -128,14 +248,14 @@
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 50%, #818cf8 100%);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 50%, var(--color-haematology) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .text-gradient-purple {
-    background: linear-gradient(135deg, #818cf8 0%, #a78bfa 100%);
+    background: linear-gradient(135deg, var(--color-haematology) 0%, #a78bfa 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
