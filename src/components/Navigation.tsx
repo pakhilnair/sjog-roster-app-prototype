@@ -3,19 +3,47 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { useState, useEffect } from "react";
+
 const navItems = [
-  { href: "/", label: "Weekly Overview", icon: "📋" },
-  { href: "/day/2026-05-04", label: "Daily View", icon: "📅" },
-  { href: "/doctor", label: "My Roster", icon: "👤" },
+  { href: "/", label: "Weekly Overview", mobileLabel: "Overview", icon: "📋" },
+  { href: "/day/2026-05-04", label: "Daily View", mobileLabel: "Daily", icon: "📅" },
+  { href: "/doctor", label: "My Roster", mobileLabel: "Roster", icon: "👤" },
 ];
 
 export function Navigation() {
   const pathname = usePathname();
+  const [showHeader, setShowHeader] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const threshold = 8;
+
+      if (currentScrollY < 30) {
+        setShowHeader(true);
+      } else if (Math.abs(currentScrollY - lastScrollY) > threshold) {
+        if (currentScrollY > lastScrollY) {
+          // Scrolling down - hide header top bar
+          setShowHeader(false);
+        } else {
+          // Scrolling up - reveal header top bar
+          setShowHeader(true);
+        }
+      }
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
 
   return (
-    <header className="sticky top-0 z-50 w-full px-4 pt-4 pb-2 md:px-8">
-      <div className="max-w-[1440px] mx-auto rounded-2xl glass border border-border/80 bg-surface/80 shadow-2xl backdrop-blur-xl">
-        <div className="flex items-center justify-between h-16 px-4 sm:px-6">
+    <header className="sticky top-0 z-50 w-full px-2 pt-2 pb-1 md:px-8 md:pt-4 md:pb-2">
+      {/* Desktop Header */}
+      <div className="hidden md:block max-w-[1440px] mx-auto rounded-2xl glass border border-border/80 bg-surface/80 shadow-2xl backdrop-blur-xl">
+        <div className="flex items-center justify-between h-16 px-6">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary/30 to-primary-hover/10 border border-primary/40 flex items-center justify-center text-primary font-bold text-base group-hover:glow-primary transition-all duration-300">
@@ -54,7 +82,7 @@ export function Navigation() {
                   `}
                 >
                   <span className="text-base">{item.icon}</span>
-                  <span className="hidden sm:inline">{item.label}</span>
+                  <span>{item.label}</span>
                   {isActive && (
                     <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary glow-primary" />
                   )}
@@ -64,10 +92,69 @@ export function Navigation() {
           </nav>
 
           {/* Date indicator */}
-          <div className="hidden lg:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-surface-elevated/40 border border-border-subtle text-xs font-semibold font-display tracking-wide text-foreground-muted">
+          <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-surface-elevated/40 border border-border-subtle text-xs font-semibold font-display tracking-wide text-foreground-muted">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-success border border-success/30 animate-pulse" />
             <span>Active Range: May 4–22, 2026</span>
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Header (Two Layers with Scroll Reveal) */}
+      <div className="block md:hidden max-w-md mx-auto rounded-xl glass border border-border/70 bg-surface/85 shadow-lg backdrop-blur-lg overflow-hidden transition-all duration-300">
+        <div className="flex flex-col">
+          {/* Layer 1: Logo & Title (Revealed on Scroll Up / Top) */}
+          <div
+            className={`
+              flex items-center justify-between px-3.5 h-9 transition-all duration-300 overflow-hidden
+              ${
+                showHeader
+                  ? "opacity-100 h-9 mt-1 border-b border-border-subtle/30 pb-1"
+                  : "opacity-0 h-0 mt-0 pointer-events-none"
+              }
+            `}
+          >
+            <Link href="/" className="flex items-center gap-2 group">
+              <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-primary/30 to-primary-hover/10 border border-primary/45 flex items-center justify-center text-primary font-bold text-[10px]">
+                SJ
+              </div>
+              <span className="text-[11px] font-bold text-foreground font-display tracking-tight">
+                SJOG Roster
+              </span>
+            </Link>
+            <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-surface-elevated/45 border border-border-subtle text-[8px] font-bold font-display text-foreground-muted">
+              <span className="inline-block w-1 h-1 rounded-full bg-success animate-pulse" />
+              <span>May 4–22</span>
+            </div>
+          </div>
+
+          {/* Layer 2: Tabs (Always Sticky) */}
+          <nav className="flex items-center justify-around gap-1 p-1 bg-surface-elevated/10">
+            {navItems.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href.split("/").slice(0, 2).join("/"));
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`
+                    flex-1 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-200
+                    flex items-center justify-center gap-1.5 font-display cursor-pointer text-center border
+                    ${
+                      isActive
+                        ? "text-primary bg-primary/8 border-primary/20 shadow-sm"
+                        : "text-foreground-muted hover:text-foreground hover:bg-surface-hover/20 border-transparent"
+                    }
+                  `}
+                >
+                  <span className="text-[11px] shrink-0">{item.icon}</span>
+                  <span>{item.mobileLabel}</span>
+                </Link>
+              );
+            })}
+          </nav>
         </div>
       </div>
     </header>
