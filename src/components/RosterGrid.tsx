@@ -7,16 +7,17 @@ import {
   getDayShort,
   getDayNumber,
   isWeekend,
-  formatDate,
 } from "@/lib/rosterUtils";
 import Link from "next/link";
+import { Fragment } from "react";
 
 interface RosterGridProps {
   weekData: DayRoster[];
   dates: string[];
+  selectedCategory: string;
 }
 
-export function RosterGrid({ weekData, dates }: RosterGridProps) {
+export function RosterGrid({ weekData, dates, selectedCategory }: RosterGridProps) {
   const getShiftForDeptAndDate = (department: string, date: string) => {
     const dayRoster = weekData.find((d) => d.date === date);
     if (!dayRoster) return null;
@@ -61,16 +62,20 @@ export function RosterGrid({ weekData, dates }: RosterGridProps) {
     return { masterShift, dailyOverride, dailyAction, dailyNotes };
   };
 
+  const filteredGroups = departmentGroups.filter(
+    (g) => selectedCategory === "all" || g.category === selectedCategory
+  );
+
   return (
     <div className="animate-fade-in">
-      <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-        <table className="w-full border-collapse min-w-[800px]">
+      <div className="overflow-x-auto rounded-2xl border border-border/80 bg-surface/40 shadow-xl backdrop-blur-xl">
+        <table className="w-full border-collapse min-w-[850px]">
           <thead>
             <tr>
-              <th className="sticky left-0 z-10 bg-surface-elevated px-4 py-3 text-left text-xs font-semibold text-foreground-muted uppercase tracking-wider border-b border-border w-[200px]">
+              <th className="sticky left-0 z-20 bg-surface px-6 py-4 text-left text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border/80 w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
                 Department
               </th>
-              <th className="bg-surface-elevated px-2 py-3 text-center text-xs font-semibold text-foreground-muted uppercase tracking-wider border-b border-border w-[80px]">
+              <th className="bg-surface/90 px-3 py-4 text-center text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border/80 w-[90px] font-display">
                 Hours
               </th>
               {dates.map((date) => {
@@ -78,18 +83,21 @@ export function RosterGrid({ weekData, dates }: RosterGridProps) {
                 return (
                   <th
                     key={date}
-                    className={`px-3 py-3 text-center border-b border-border min-w-[130px] ${
-                      weekend ? "bg-surface-elevated/50" : "bg-surface-elevated"
-                    }`}
+                    className={`px-4 py-4 text-center border-b border-border/80 min-w-[140px] transition-colors
+                      ${
+                        weekend
+                          ? "bg-surface-elevated/40 text-foreground-dim"
+                          : "bg-surface-elevated/80"
+                      }`}
                   >
                     <Link
                       href={`/day/${date}`}
-                      className="group flex flex-col items-center hover:opacity-80 transition-opacity"
+                      className="group flex flex-col items-center hover:scale-105 transition-transform duration-200 cursor-pointer"
                     >
-                      <span className={`text-[10px] font-semibold uppercase tracking-widest ${weekend ? "text-foreground-muted/60" : "text-foreground-muted"}`}>
+                      <span className={`text-[10px] font-extrabold uppercase tracking-widest font-display ${weekend ? "text-foreground-muted/50" : "text-foreground-muted"}`}>
                         {getDayShort(date)}
                       </span>
-                      <span className={`text-lg font-bold mt-0.5 ${weekend ? "text-foreground-muted/50" : "text-foreground"}`}>
+                      <span className={`text-xl font-extrabold tracking-tight mt-0.5 font-display ${weekend ? "text-foreground-muted/60" : "text-foreground"}`}>
                         {getDayNumber(date)}
                       </span>
                     </Link>
@@ -99,45 +107,40 @@ export function RosterGrid({ weekData, dates }: RosterGridProps) {
             </tr>
           </thead>
           <tbody>
-            {departmentGroups.map((group) => (
-              <>
-                {/* Category header row */}
-                <tr key={`header-${group.category}`}>
+            {filteredGroups.map((group) => (
+              <Fragment key={group.category}>
+                {/* Category Group Header Row */}
+                <tr>
                   <td
                     colSpan={dates.length + 2}
-                    className="px-4 py-2 border-b border-border"
+                    className="px-6 py-3 border-b border-border-subtle bg-surface-elevated/20"
                   >
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`w-2 h-2 rounded-full ${
-                          categoryColors[group.category].dot
-                        }`}
-                      />
-                      <span
-                        className={`text-xs font-semibold uppercase tracking-wider ${
-                          categoryColors[group.category].text
-                        }`}
-                      >
+                    <div className="flex items-center gap-2.5">
+                      <span className={`w-2 h-2 rounded-full ${categoryColors[group.category].dot} shadow-[0_0_8px_currentColor]`} />
+                      <span className={`text-xs font-extrabold uppercase tracking-wider font-display ${categoryColors[group.category].text}`}>
                         {group.label}
                       </span>
                     </div>
                   </td>
                 </tr>
 
-                {/* Department rows */}
+                {/* Department Row Assignments */}
                 {group.departments.map((dept) => (
                   <tr
                     key={dept}
-                    className="group/row hover:bg-surface-elevated/30 transition-colors"
+                    className="group/row hover:bg-surface-hover/20 transition-colors duration-150 border-b border-border-subtle last:border-0"
                   >
-                    <td className="sticky left-0 z-10 bg-surface group-hover/row:bg-surface-elevated/30 transition-colors px-4 py-2.5 text-sm font-medium text-foreground border-b border-border-subtle whitespace-nowrap">
+                    {/* Fixed Left Department Name column */}
+                    <td className="sticky left-0 z-10 bg-surface/90 group-hover/row:bg-surface-elevated/50 transition-colors px-6 py-3.5 text-xs font-semibold text-foreground font-display whitespace-nowrap shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
                       {dept}
                     </td>
-                    <td className="px-2 py-2.5 text-center text-[11px] tabular-nums text-foreground-muted border-b border-border-subtle whitespace-nowrap">
+                    {/* Hours column */}
+                    <td className="px-3 py-3.5 text-center text-[10px] font-bold tabular-nums text-foreground-muted/80 whitespace-nowrap bg-surface/20">
                       {weekData[0]?.master.daytimeShifts.find(
                         (s) => s.department === dept
-                      )?.shiftTime || ""}
+                      )?.shiftTime || "—"}
                     </td>
+                    {/* Date columns */}
                     {dates.map((date) => {
                       const result = getShiftForDeptAndDate(dept, date);
                       const weekend = isWeekend(date);
@@ -146,11 +149,11 @@ export function RosterGrid({ weekData, dates }: RosterGridProps) {
                         return (
                           <td
                             key={date}
-                            className={`px-3 py-2.5 text-center text-xs text-foreground-muted/40 border-b border-border-subtle ${
-                              weekend ? "bg-surface-elevated/20" : ""
+                            className={`px-4 py-3.5 text-center text-xs text-foreground-dim/40 ${
+                              weekend ? "bg-surface-elevated/10" : ""
                             }`}
                           >
-                            {weekend ? "—" : "—"}
+                            —
                           </td>
                         );
                       }
@@ -168,20 +171,20 @@ export function RosterGrid({ weekData, dates }: RosterGridProps) {
                         <td
                           key={date}
                           className={`
-                            px-3 py-2.5 text-center border-b border-border-subtle relative
-                            ${weekend ? "bg-surface-elevated/20" : ""}
-                            ${hasChange ? "bg-changed-bg" : ""}
-                            ${isTbc && !dailyOverride ? "bg-tbc-bg" : ""}
+                            px-4 py-3 text-center relative transition-all duration-200
+                            ${weekend ? "bg-surface-elevated/10" : ""}
+                            ${hasChange ? "bg-changed-bg/40 border-y border-changed-border/20 glow-card-changed" : ""}
+                            ${isTbc && !dailyOverride ? "bg-tbc-bg/40 border-y border-tbc-border/20" : ""}
                           `}
                         >
-                          <div className="flex flex-col items-center gap-0.5">
+                          <div className="flex flex-col items-center justify-center min-h-[42px] gap-0.5">
                             {hasChange && (
-                              <span className="text-[10px] text-foreground-muted/50 line-through">
+                              <span className="text-[10px] font-medium text-foreground-muted/40 line-through">
                                 {masterShift.doctor}
                               </span>
                             )}
                             <span
-                              className={`text-sm font-medium leading-tight ${
+                              className={`text-xs font-bold font-display leading-tight tracking-wide ${
                                 isTbc && !dailyOverride
                                   ? "text-tbc italic"
                                   : hasChange
@@ -192,18 +195,18 @@ export function RosterGrid({ weekData, dates }: RosterGridProps) {
                               {isTbc && !dailyOverride ? "TBC" : displayDoctor}
                             </span>
                             {dailyAction && dailyAction !== "cover" && (
-                              <span className="text-[9px] text-foreground-muted uppercase tracking-wider">
+                              <span className="text-[9px] font-extrabold text-foreground-muted uppercase tracking-wider font-display">
                                 {dailyAction}
                               </span>
                             )}
                             {dailyNotes && (
-                              <span className="text-[9px] text-foreground-muted/70 italic">
+                              <span className="text-[9px] font-semibold text-foreground-muted/50 italic leading-none max-w-[120px] truncate" title={dailyNotes}>
                                 {dailyNotes}
                               </span>
                             )}
                             {hasChange && (
                               <div className="absolute top-1 right-1">
-                                <span className="block w-1.5 h-1.5 rounded-full bg-changed" />
+                                <span className="block w-1.5 h-1.5 rounded-full bg-changed shadow-[0_0_6px_#fbbf24] animate-pulse" />
                               </div>
                             )}
                           </div>
@@ -212,7 +215,7 @@ export function RosterGrid({ weekData, dates }: RosterGridProps) {
                     })}
                   </tr>
                 ))}
-              </>
+              </Fragment>
             ))}
           </tbody>
         </table>

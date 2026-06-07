@@ -108,37 +108,36 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
   ];
 
   return (
-    <div className="space-y-4 animate-slide-up">
+    <div className="space-y-6 animate-slide-up">
       {sections.map((section) => (
         <div
           key={section.title}
-          className="rounded-xl border border-border bg-surface overflow-hidden"
+          className="rounded-2xl border border-border/80 bg-surface/40 shadow-xl backdrop-blur-xl overflow-hidden"
         >
-          <div className="px-4 py-2.5 bg-surface-elevated border-b border-border">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground-muted">
+          <div className="px-6 py-3 bg-surface-elevated/40 border-b border-border/80">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground-muted font-display">
               {section.title}
             </h3>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse min-w-[800px]">
+            <table className="w-full border-collapse min-w-[850px]">
               <thead>
                 <tr>
-                  <th className="sticky left-0 z-10 bg-surface px-4 py-2 text-left text-xs font-medium text-foreground-muted border-b border-border-subtle w-[200px]">
+                  <th className="sticky left-0 z-20 bg-surface px-6 py-3.5 text-left text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border-subtle w-[220px] font-display shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
                     Role
                   </th>
-                  <th className="px-2 py-2 text-center text-xs font-medium text-foreground-muted border-b border-border-subtle w-[80px]">
+                  <th className="px-3 py-3.5 text-center text-xs font-extrabold text-foreground-muted uppercase tracking-wider border-b border-border-subtle w-[90px] font-display">
                     Hours
                   </th>
                   {dates.map((date) => (
                     <th
                       key={date}
-                      className={`px-3 py-2 text-center border-b border-border-subtle min-w-[130px] ${
-                        isWeekend(date) ? "bg-surface-elevated/20" : ""
-                      }`}
+                      className={`px-4 py-3.5 text-center border-b border-border-subtle min-w-[140px] font-display text-xs font-bold text-foreground-muted/80
+                        ${isWeekend(date) ? "bg-surface-elevated/20" : ""}`}
                     >
                       <Link
                         href={`/day/${date}`}
-                        className="text-xs text-foreground-muted hover:text-foreground transition-colors"
+                        className="hover:text-primary transition-colors cursor-pointer"
                       >
                         {getDayShort(date)} {getDayNumber(date)}
                       </Link>
@@ -159,13 +158,13 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
                   return (
                     <tr
                       key={row.label}
-                      className="hover:bg-surface-elevated/30 transition-colors"
+                      className="hover:bg-surface-hover/20 transition-colors border-b border-border-subtle last:border-0"
                     >
-                      <td className="sticky left-0 z-10 bg-surface px-4 py-2.5 text-sm font-medium text-foreground border-b border-border-subtle whitespace-nowrap">
-                        <span className="mr-2">{row.icon}</span>
+                      <td className="sticky left-0 z-10 bg-surface/90 group-hover/row:bg-surface-elevated/50 transition-colors px-6 py-3.5 text-xs font-semibold text-foreground font-display whitespace-nowrap shadow-[2px_0_5px_-2px_rgba(0,0,0,0.3)]">
+                        <span className="mr-2.5 text-base">{row.icon}</span>
                         {row.label}
                       </td>
-                      <td className="px-2 py-2.5 text-center text-[11px] tabular-nums text-foreground-muted border-b border-border-subtle whitespace-nowrap">
+                      <td className="px-3 py-3.5 text-center text-[10px] font-bold tabular-nums text-foreground-muted border-b border-border-subtle whitespace-nowrap bg-surface/20">
                         {row.shiftTime}
                       </td>
                       {dates.map((date) => {
@@ -177,30 +176,28 @@ export function AfterhoursGrid({ weekData, dates }: AfterhoursGridProps) {
                           return (
                             <td
                               key={date}
-                              className={`px-3 py-2.5 text-center text-xs text-foreground-muted/30 border-b border-border-subtle ${
-                                weekend ? "bg-surface-elevated/20" : ""
-                              }`}
+                              className={`px-4 py-3.5 text-center text-xs text-foreground-dim/30 border-b border-border-subtle
+                                ${weekend ? "bg-surface-elevated/20" : ""}`}
                             >
                               —
                             </td>
                           );
                         }
 
+                        const isTbc = result.status === "tbc";
+
                         return (
                           <td
                             key={date}
-                            className={`px-3 py-2.5 text-center border-b border-border-subtle ${
-                              weekend ? "bg-surface-elevated/20" : ""
-                            } ${result.status === "tbc" ? "bg-tbc-bg" : ""}`}
+                            className={`px-4 py-3.5 text-center border-b border-border-subtle transition-colors
+                              ${weekend ? "bg-surface-elevated/20" : ""}
+                              ${isTbc ? "bg-tbc-bg/40 border-y border-tbc-border/20" : ""}`}
                           >
                             <span
-                              className={`text-sm font-medium ${
-                                result.status === "tbc"
-                                  ? "text-tbc italic"
-                                  : "text-foreground"
-                              }`}
+                              className={`text-xs font-bold font-display tracking-wide
+                                ${isTbc ? "text-tbc italic" : "text-foreground"}`}
                             >
-                              {result.status === "tbc" ? "TBC" : result.doctor}
+                              {isTbc ? "TBC" : result.doctor}
                             </span>
                           </td>
                         );
